@@ -11,7 +11,7 @@ const ELEMENTOS = {
   raio:  { nome: "Relâmpago", icone: "⚡", cor: "#ffd84a", fraco: "terra" },
 };
 
-const DANO_ESPADA = [13, 18];   // sorteia um valor entre os dois
+const DANO_ESPADA = [13, 18];   
 const DANO_MAGIA = 25;
 const DANO_ESPECIAL = 90;
 const CURA_POCAO = 40;
@@ -31,17 +31,17 @@ const boss = { nome: "Demonio Imortal", vida: 500, vidaMax: 500, elemento: "fogo
 let turnosBoss = 0;   // quantos turnos o boss já jogou para saber quando trocar de elemento
 let ocupado = false;  // true enquanto uma animação/turno acontece (trava os botões)
 
-/* =============================================================
+   /*
    2. PEGANDO OS ELEMENTOS DO HTML
-   ============================================================= */
+    */
 const cena = document.getElementById("cena");
 const spriteJogador = document.getElementById("sprite-jogador");
 const spriteBoss = document.getElementById("sprite-boss");
 const caixaMensagem = document.getElementById("mensagem");
 
-/* =============================================================
+   /* 
    3. FUNÇÕES AUXILIARES
-   ============================================================= */
+   */
 
 // Sorteia um número inteiro entre min e max
 function sortear([min, max]) {
@@ -65,10 +65,10 @@ function mostrarDano(alvo, valor, cura = false) {
   setTimeout(() => numero.remove(), 900);
 }
 
-/* =============================================================
+   /* 
    4. ATUALIZAR A TELA
    Chamada sempre que um número muda (vida, especial, etc.)
-   ============================================================= */
+  */
 function atualizarTela() {
   const el = ELEMENTOS[boss.elemento];
 
@@ -87,10 +87,10 @@ function atualizarTela() {
   document.getElementById("qtd-pocoes").textContent = jogador.pocoes;
 }
 
-/* =============================================================
+   /* 
    5. AÇÕES DO JOGADOR
    Cada ação devolve false se NÃO gastou o turno.
-   ============================================================= */
+   */
 
 async function danoNoBoss(valor, carregarEspecial = true) {
   boss.vida = Math.max(0, boss.vida - valor);
@@ -167,9 +167,9 @@ async function ataqueEspecial() {
   await danoNoBoss(DANO_ESPECIAL, false); // o especial não carrega o próprio especial
 }
 
-/* =============================================================
+   /* 
    6. TURNO DO BOSS
-   ============================================================= */
+   */
 function trocarElemento() {
   const outros = Object.keys(ELEMENTOS).filter((e) => e !== boss.elemento);
   boss.elemento = outros[Math.floor(Math.random() * outros.length)];
@@ -196,11 +196,11 @@ async function turnoDoBoss() {
   }
 }
 
-/* =============================================================
+   /* 
    7. CONTROLE DOS TURNOS
    Toda ação do jogador passa por aqui:
    jogador age -> confere vitória -> boss age -> confere derrota
-   ============================================================= */
+   */
 async function jogar(acao) {
   if (ocupado) return;
   ocupado = true;
@@ -238,9 +238,9 @@ function fimDeJogo(venceu) {
   }, venceu ? 1700 : 1000);
 }
 
-/* =============================================================
+   /*
    8. BOTÕES E MENUS
-   ============================================================= */
+   */
 function fecharSubmenus() {
   document.getElementById("submenu-magia").classList.add("oculto");
   document.getElementById("submenu-inventario").classList.add("oculto");
@@ -266,8 +266,8 @@ document.querySelectorAll("[data-magia]").forEach((botao) => {
   botao.addEventListener("click", () => jogar(() => usarMagia(botao.dataset.magia)));
 });
 
-/* =============================================================
+   /*
    9. COMEÇO DO JOGO
-   ============================================================= */
+   */
 atualizarTela();
 mensagem(`Um ${boss.nome} bloqueia o caminho! Escolha uma ação.`);
