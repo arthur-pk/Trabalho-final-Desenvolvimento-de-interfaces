@@ -12,8 +12,8 @@ const ELEMENTOS = {
 };
 
 const DANO_ESPADA = [13, 18];   // sorteia um valor entre os dois
-const DANO_MAGIA = 25;
-const DANO_ESPECIAL = 90;
+const DANO_MAGIA = 15;
+const DANO_ESPECIAL = 50;
 const CURA_POCAO = 40;
 const DANO_BOSS = [20, 25];
 const TURNOS_PARA_TROCAR = 2;   // o boss troca de elemento a cada 2 turnos dele
