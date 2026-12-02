@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="style2.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+    <title>Final Turn</title>
+</head>
+
+<body>
+
+    <!-- Coluna branca central -->
+    <main class="pagina">
+
+        <!-- Título -->
+        <div class="painel">
+            <h2>Acessibilidade e Informações</h2>
+        </div>
+        <button id="btn-modo-escuro" type="button" aria-pressed="false">
+            Modo escuro
+        </button>
+        <article class="area-texto">
+            <p>Este jogo foi desenvolvido com foco em acessibilidade, visando proporcionar uma experiência inclusiva
+                para todos os jogadores. Abaixo estão algumas informações importantes sobre as funcionalidades de
+                acessibilidade implementadas.
+            </p>
+
+            <h3>Sobre o Final turn</h3>
+            <p>Final Turn é um jogo de turnos com temática medieval, voltado para uma aventura de fantasia, inspirada em
+                jogos clássicos do gênero, como Final Fantasy, Pokémon e Chrono Trigger.
+
+                No entanto, Final Turn apresenta uma proposta mais simples, adaptada para navegadores, com o objetivo de
+                proporcionar uma experiência de jogo envolvente e acessível a todos os jogadores, principalmente àqueles
+                que não possuem tanta familiaridade com o gênero, permitindo que experimentem algo novo e se envolvam no
+                universo dos jogos baseados em turnos.
+            </p>
+            <h3>O jogo</h3>
+            <p>O Final Turn consiste em uma batalha contra um boss que pode alternar entre quatro elementos: fogo ,
+                água , terra  e relâmpago . O jogador controla um herói ou uma heroína da classe de mago, que
+                possui os mesmos quatro elementos em forma de magia, além de um ataque especial que é carregado ao longo
+                da partida.
+
+                Para derrotar o boss, o jogador deve escolher as magias corretas de acordo com o elemento do adversário,
+                podendo também utilizar o ataque especial quando estiver totalmente carregado.
+
+                O jogo foi projetado para ser desafiador, mas também acessível, com controles simples e uma interface
+                clara e intuitiva.
+            </p>
+            <h3>Boss elemental</h3>
+            <div class="carrosel">
+                <div class="slides" id="slides">
+                    <img src="../imagens/boss/ataque.gif" alt="Imagem 1">
+                    <img src="../imagens/boss/dano.gif" alt="Imagem 2">
+                    <img src="../imagens/boss/espera.gif" alt="Imagem 3">
+                    <img src="../imagens/boss/morte.gif" alt="Imagem 4">
+                </div>
+                <button class="btn-anterior" onclick="mudarSlide(-1)">Anterior</button>
+                <button class="btn-proximo" onclick="mudarSlide(1)">Próximo</button>
+            </div>
+
+        </article>
+
+        <button id="btn-voltar">jogar</button>
+
+    </main>
+
+    <script src="acessibilidade.js"></script>
+</body>
+
+</html>
