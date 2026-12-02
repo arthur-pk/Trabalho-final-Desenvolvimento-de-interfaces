@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="jogo.css">
+  <link rel="stylesheet" href="animacoes.css">
 </head>
 <body>
   <div id="cena">
@@ -21,9 +22,13 @@
       <div class="barra"><div id="boss-vida" class="preenchimento"></div></div>
     </div>
 
-    <!-- Personagens (por enquanto são caixas de teste) -->
-    <div id="sprite-jogador" class="sprite"></div>
-    <div id="sprite-boss" class="sprite"></div>
+    <!-- Personagens (Sprite dos personagens ) -->
+    <div id="sprite-jogador" class="sprite">
+      <div class="heroi-espera" aria-hidden="true"></div>
+    </div>
+    <div id="sprite-boss" class="sprite">
+      <img id="boss-desenho" src="../imagens/boss/espera.gif" alt="">
+    </div>
 
     <!-- Parte de baixo: mensagem + HUD do jogador + menu -->
     <div id="painel-inferior">
@@ -45,17 +50,17 @@
         </div>
 
         <div id="menu" class="caixa">
-          <button id="btn-atacar" class="botao">⚔ Atacar</button>
-          <button id="btn-magia" class="botao">✨ Magia</button>
-          <button id="btn-inventario" class="botao">🎒 Inventário</button>
-          <button id="btn-especial" class="botao">💥 Especial</button>
+          <button id="btn-atacar" class="botao"> Atacar</button>
+          <button id="btn-magia" class="botao"> Magia</button>
+          <button id="btn-inventario" class="botao"> Inventário</button>
+          <button id="btn-especial" class="botao"> Especial</button>
         </div>
 
         <div id="submenu-magia" class="caixa submenu oculto">
-          <button class="botao" data-magia="fogo">🔥 Fogo</button>
-          <button class="botao" data-magia="agua">💧 Água</button>
-          <button class="botao" data-magia="terra">🪨 Terra</button>
-          <button class="botao" data-magia="raio">⚡ Relâmpago</button>
+          <button class="botao" data-magia="fogo"> Fogo</button>
+          <button class="botao" data-magia="agua"> Água</button>
+          <button class="botao" data-magia="terra"> Terra</button>
+          <button class="botao" data-magia="raio"> Relâmpago</button>
         </div>
 
         <div id="submenu-inventario" class="caixa submenu oculto">
@@ -68,9 +73,14 @@
     <div id="fim" class="oculto">
       <h2 id="fim-titulo"></h2>
       <button id="btn-reiniciar" class="botao">Jogar de novo</button>
+      <div id="links-vitoria" class="oculto">
+        <a class="botao" href="../acessibilidade/acessibilidade.html">Acessibilidade</a>
+        <a class="botao" href="../index.html">Menu Principal</a>
+      </div>
     </div>
 
   </div>
+  <script src="animacoes.js"></script>
   <script src="jogo.js"></script>
 </body>
 </html>

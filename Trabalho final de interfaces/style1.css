@@ -114,7 +114,35 @@ html, body {
     outline: 3px solid #fff;
     outline-offset: 3px;
 }
+#btn-acessibilidade {
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px 0 11px;
+    font: inherit;
+    font-weight: 700;
+    font-size: 24px;
+    letter-spacing: 0.12em;
+    color: #0d0a1f;
+    background: linear-gradient(#74ebd5, #ACB6E5);
+    border: 3px solid #2c3e50;
+    border-radius: 0;
+    box-shadow: 0 5px 0 #2c3e50;
+    cursor: pointer;
+}
 
+#btn-acessibilidade:hover {
+    filter: brightness(1.08);
+}
+
+#btn-acessibilidade:active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 #2c3e50;
+}
+
+#btn-acessibilidade:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
 .tremer{
     animation: tremer 0.35s;
 }
@@ -123,8 +151,4 @@ html, body {
     0%, 100%{ transform: translateX(0); }
     25%{ transform: translateX(-6px); }
     75%{ transform: translateX(6px); }
-}
-
-@media (prefers-reduced-motion: reduce){
-    .tremer{ animation: none; }
-}
+}    

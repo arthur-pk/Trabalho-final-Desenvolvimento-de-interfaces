@@ -1,7 +1,6 @@
 /* =============================================================
    1. DADOS DO JOGO
-   Aqui ficam os números. Quer o jogo mais fácil ou difícil?
-   É só mexer nesta parte.
+   Aqui ficam os números. que controlam a dificuldade do jogo.
    ============================================================= */
 
 // "fraco" = a magia que causa dano DOBRADO num boss deste elemento
@@ -16,8 +15,8 @@ const DANO_ESPADA = [13, 18];   // sorteia um valor entre os dois
 const DANO_MAGIA = 25;
 const DANO_ESPECIAL = 90;
 const CURA_POCAO = 40;
-const DANO_BOSS = [15, 22];
-const TURNOS_PARA_TROCAR = 3;   // o boss troca de elemento a cada 3 turnos dele
+const DANO_BOSS = [17, 21];
+const TURNOS_PARA_TROCAR = 2;   // o boss troca de elemento a cada 2 turnos dele
 
 // Nome vem da tela de login (se não tiver, usa "Herói")
 const jogador = {
@@ -27,9 +26,9 @@ const jogador = {
   especial: 0,            // vai de 0 a 100
 };
 
-const boss = { nome: "Demonio Imortal", vida: 250, vidaMax: 250, elemento: "fogo" };
+const boss = { nome: "Demonio Imortal", vida: 500, vidaMax: 500, elemento: "fogo" };
 
-let turnosBoss = 0;   // quantos turnos o boss já jogou
+let turnosBoss = 0;   // quantos turnos o boss já jogou para saber quando trocar de elemento
 let ocupado = false;  // true enquanto uma animação/turno acontece (trava os botões)
 
 /* =============================================================
@@ -47,18 +46,6 @@ const caixaMensagem = document.getElementById("mensagem");
 // Sorteia um número inteiro entre min e max
 function sortear([min, max]) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
-}
-
-// Espera um tempo (em milissegundos). Usada com "await".
-function esperar(ms) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
-// Liga uma classe CSS por um tempo (é assim que as animações rodam)
-async function animar(elemento, classe, ms) {
-  elemento.classList.add(classe);
-  await esperar(ms);
-  elemento.classList.remove(classe);
 }
 
 function mensagem(texto) {
@@ -88,7 +75,6 @@ function atualizarTela() {
   document.getElementById("boss-nome").textContent = boss.nome;
   document.getElementById("boss-elemento").textContent = `${el.icone} ${el.nome}`;
   document.getElementById("boss-vida").style.width = (boss.vida / boss.vidaMax) * 100 + "%";
-  spriteBoss.style.setProperty("--cor-elemento", el.cor);
 
   document.getElementById("jogador-nome").textContent = jogador.nome;
   document.getElementById("jogador-vida-texto").textContent = `${jogador.vida}/${jogador.vidaMax}`;
@@ -113,14 +99,23 @@ async function danoNoBoss(valor, carregarEspecial = true) {
   }
   mostrarDano(spriteBoss, valor);
   atualizarTela();
-  await animar(spriteBoss, "sofrer", 400);
+    if (boss.vida > 0) {
+    await tocarGifBoss("dano", 500);
+  }
 }
-
+/* =============================================================
+   Jogador atacando
+   ============================================================= */
 async function ataqueEspada() {
-  mensagem(`${jogador.nome} ataca com a espada!`);
-  await animar(spriteJogador, "avancar-direita", 300);
+  mensagem(`${jogador.nome} lança uma magia!`);
+  await animar(spriteJogador, "atacando", 930);
   await danoNoBoss(sortear(DANO_ESPADA));
 }
+/* =============================================================
+   Jogador lançando magia
+   ============================================================= */
+
+  
 
 async function usarMagia(elemento) {
   const magia = ELEMENTOS[elemento];
@@ -136,10 +131,13 @@ async function usarMagia(elemento) {
   }
 
   mensagem(texto);
-  await animar(spriteJogador, "avancar-direita", 300);
+  await animar(spriteJogador, "magia", 1200);
+   await mostrarEfeitoMagia(elemento);
   await danoNoBoss(dano);
 }
-
+/* =============================================================
+   Jogador usando poção  
+   ============================================================= */
 async function usarPocao() {
   if (jogador.pocoes <= 0) {
     mensagem("Você não tem mais poções!");
@@ -153,16 +151,19 @@ async function usarPocao() {
   atualizarTela();
   await esperar(700);
 }
-
+/* =============================================================
+   Jogador ataque especial   
+   ============================================================= */
 async function ataqueEspecial() {
   if (jogador.especial < 100) {
     mensagem("O especial ainda não está carregado!");
     return false;
   }
   jogador.especial = 0;
-  mensagem(`💥 ${jogador.nome} libera o ATAQUE ESPECIAL!`);
+  mensagem(` ${jogador.nome} libera o ATAQUE ESPECIAL!`);
   atualizarTela();
-  await animar(spriteJogador, "avancar-direita", 400);
+  await animar(spriteJogador, "especial", 1200);
+  await mostrarEfeitoMagia("especial");
   await danoNoBoss(DANO_ESPECIAL, false); // o especial não carrega o próprio especial
 }
 
@@ -179,7 +180,7 @@ function trocarElemento() {
 
 async function turnoDoBoss() {
   mensagem(`${boss.nome} ataca!`);
-  await animar(spriteBoss, "avancar-esquerda", 350);
+   await tocarGifBoss("ataque", 1200);
 
   const dano = sortear(DANO_BOSS);
   jogador.vida = Math.max(0, jogador.vida - dano);
@@ -224,8 +225,17 @@ async function jogar(acao) {
 
 function fimDeJogo(venceu) {
   (venceu ? spriteBoss : spriteJogador).classList.add("morto");
-  document.getElementById("fim-titulo").textContent = venceu ? "VITÓRIA!" : "DERROTA...";
-  setTimeout(() => document.getElementById("fim").classList.remove("oculto"), 1000);
+  document.getElementById("fim-titulo").textContent =
+    venceu ? "VITÓRIA!" : "DERROTA...";
+
+  if (venceu) {
+    mostrarGifBoss("morte");
+    document.getElementById("links-vitoria").classList.remove("oculto");
+  }
+
+  setTimeout(() => {
+    document.getElementById("fim").classList.remove("oculto");
+  }, venceu ? 1700 : 1000);
 }
 
 /* =============================================================

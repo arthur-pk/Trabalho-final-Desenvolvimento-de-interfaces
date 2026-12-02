@@ -1,6 +1,7 @@
 const form   = document.getElementById("login-form");
 const painel = form;
 const erro   = document.getElementById("erro");
+const btnAcessibilidade = document.getElementById("btn-acessibilidade");
 
 form.addEventListener("submit", (e) => {
   e.preventDefault();
@@ -22,6 +23,12 @@ form.addEventListener("submit", (e) => {
 
   iniciarJogo(usuario);
 });
+
+if (btnAcessibilidade) {
+  btnAcessibilidade.addEventListener("click", () => {
+    window.location.href = "acessibilidade/acessibilidade.html";
+  });
+}
 
 function iniciarJogo(nome) {
   window.location.href = "jogo/jogo.html";
