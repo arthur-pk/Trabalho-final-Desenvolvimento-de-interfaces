@@ -15,7 +15,7 @@ const DANO_ESPADA = [13, 18];   // sorteia um valor entre os dois
 const DANO_MAGIA = 25;
 const DANO_ESPECIAL = 90;
 const CURA_POCAO = 40;
-const DANO_BOSS = [17, 21];
+const DANO_BOSS = [20, 25];
 const TURNOS_PARA_TROCAR = 2;   // o boss troca de elemento a cada 2 turnos dele
 
 // Nome vem da tela de login (se não tiver, usa "Herói")
@@ -26,7 +26,7 @@ const jogador = {
   especial: 0,            // vai de 0 a 100
 };
 
-const boss = { nome: "Demonio Imortal", vida: 500, vidaMax: 500, elemento: "fogo" };
+const boss = { nome: "Demonio Imortal", vida: 600, vidaMax: 600, elemento: "fogo" };
 
 let turnosBoss = 0;   // quantos turnos o boss já jogou para saber quando trocar de elemento
 let ocupado = false;  // true enquanto uma animação/turno acontece (trava os botões)
